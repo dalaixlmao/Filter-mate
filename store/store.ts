@@ -1,15 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 import counterReducer from "./slice";
-import { createSlice } from "@reduxjs/toolkit";
-import { PayloadAction } from "@reduxjs/toolkit";
-import Planet from "@/components/Planet";
-
-
+import searchPresetsReducer from "./searchPresets";
+import websocketReducer from "./websocketSlice";
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
       counter: counterReducer,
+      searchPresets: searchPresetsReducer,
+      websocket: websocketReducer
     },
   });
 };
